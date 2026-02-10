@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEMROOT OTD CALCULATOR</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  padding: 20px;
+}
+
+.container {
+  max-width: 400px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+h1 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #007bff;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚗 NEMROOT OTD CALCULATOR</h1>
+
+<input type="number" id="price" placeholder="Car Price ($)">
+
+<input type="number" id="warranty" placeholder="Warranty ($)">
+
+<button onclick="calculate()">Calculate Drive-Out</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function calculate(){
+  let price = Number(document.getElementById("price").value);
+  let warranty = Number(document.getElementById("warranty").value || 0);
+
+  // Sabit Değerler
+  let tax = 6.25;           // Sales Tax %
+  let inventory = 0.1894;   // Inventory Tax %
+  let fee = 357.25;         // Registration Fee
+
+  let taxAmount = price * (tax/100);
+  let inventoryAmount = price * (inventory/100);
+
+  let total = price + taxAmount + inventoryAmount + fee + warranty;
+
+  document.getElementById("result").innerHTML =
+   "Drive-Out Price: $" + total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
